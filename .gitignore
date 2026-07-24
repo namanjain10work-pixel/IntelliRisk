@@ -1,0 +1,75 @@
+# ============================
+# Environment Variables
+# ============================
+.env
+.env.*
+
+# ============================
+# Python
+# ============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+venv/
+.venv/
+env/
+
+.ipynb_checkpoints/
+
+.pytest_cache/
+
+# ============================
+# Machine Learning Models
+# ============================
+*.pkl
+*.joblib
+*.onnx
+
+# ============================
+# R
+# ============================
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# ============================
+# Raw & Processed Data
+# ============================
+data/raw/*
+data/processed/*
+
+# Keep the folders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/sample/.gitkeep
+
+# ============================
+# Reports
+# ============================
+r/reports/*.html
+r/reports/*.pdf
+
+# ============================
+# Logs
+# ============================
+*.log
+logs/
+
+# ============================
+# Operating System
+# ============================
+.DS_Store
+Thumbs.db
+
+# ============================
+# VS Code
+# ============================
+.vscode/
+
+# ============================
+# Docker
+# ============================
+*.tar
