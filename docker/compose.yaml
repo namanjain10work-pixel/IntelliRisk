@@ -1,0 +1,47 @@
+name: intellirisk-demo
+services:
+  db:
+    image: postgres:16-bookworm
+    env_file: .env.db
+    environment:
+      POSTGRES_DB: intellirisk
+    volumes:
+      - snapshot:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d intellirisk"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: .env.app
+    environment:
+      PGHOST: db
+      PGDATABASE: intellirisk
+      PGUSER: risk_reader
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - type: bind
+        source: ../data/processed/15_xgb_v1.ubj
+        target: /app/data/processed/15_xgb_v1.ubj
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 5s
+      timeout: 6s
+      retries: 20
+volumes:
+  snapshot:

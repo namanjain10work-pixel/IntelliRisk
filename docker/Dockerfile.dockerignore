@@ -1,0 +1,8 @@
+**
+!api/
+!api/main.py
+!api/dashboard_server.py
+!dashboard/
+!dashboard/index.html
+!docker/
+!docker/requirements-api.txt
