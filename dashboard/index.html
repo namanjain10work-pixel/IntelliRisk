@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>IntelliRisk · Fraud monitoring</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6fb;
+      color: #191e39;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    button,
+    input,
+    select,
+    .btn {
+      font: inherit;
+      color: inherit;
+      padding: 9px 13px;
+      border: 1px solid #dfe2ee;
+      border-radius: 9px;
+      background: white;
+      max-width: 100%;
+    }
+    button,
+    .btn {
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: #6455e6;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    a {
+      text-decoration: none;
+    }
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      background: #141732;
+      color: #afb5d3;
+      width: 218px;
+      padding: 26px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    header,
+    .row,
+    .tools,
+    nav button,
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    .tools {
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 720;
+      letter-spacing: -0.7px;
+      color: white;
+      margin: 0 8px 40px;
+    }
+    .logo img {
+      width: 34px;
+    }
+    nav button,
+    aside a {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 13px;
+      margin: 3px 0;
+    }
+    nav button:hover,
+    aside a:hover {
+      background: #23274c;
+    }
+    nav button.active,
+    .primary {
+      color: white;
+      background: #584be2;
+      border-color: #584be2;
+    }
+    nav svg,
+    .icon {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+    aside a {
+      margin-top: auto;
+      color: #dae0ff;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    aside .label {
+      margin: 0 12px 10px;
+      color: #8f97be;
+    }
+    main {
+      margin-left: 218px;
+      max-width: 1650px;
+      padding: 30px 3.2% 60px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 17px;
+      letter-spacing: -0.3px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    small,
+    .sub {
+      font-size: 13px;
+      color: #68718a;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      display: inline-block;
+      border-radius: 30px;
+      white-space: nowrap;
+      background: #eeedff;
+      color: #5344c9;
+    }
+    .ok {
+      background: #e0f7f0;
+      color: #09765c;
+    }
+    .warn {
+      background: #fff2de;
+      color: #925111;
+    }
+    .bad {
+      background: #ffeaee;
+      color: #b7284a;
+    }
+    .cards,
+    .cols {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .cols {
+      grid-template-columns: 1.6fr 1fr;
+    }
+    section,
+    article {
+      background: white;
+      border: 1px solid #e4e6f0;
+      border-radius: 16px;
+      box-shadow: 0 2px 5px #151e4104;
+      padding: 21px;
+      min-width: 0;
+    }
+    section,
+    .cards {
+      margin-bottom: 18px;
+    }
+    article strong {
+      display: block;
+      font-size: 31px;
+      letter-spacing: -1px;
+      margin: 5px 0;
+    }
+    .tile {
+      padding: 8px;
+      border-radius: 11px;
+    }
+    .chart {
+      height: 185px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3%;
+      margin: 16px 0 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        #edeef5 0 1px,
+        transparent 1px 25%
+      );
+    }
+    .bar {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      flex: 1;
+      height: 100%;
+      font-size: 12px;
+    }
+    .bar i {
+      display: block;
+      background: #6658e8;
+      width: 64%;
+      border-radius: 5px 5px 0 0;
+      margin: 4px;
+    }
+    .bar:hover i {
+      background: #34289a;
+    }
+    .ring {
+      border-radius: 100%;
+      width: 144px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ring div {
+      width: 76%;
+      height: 76%;
+      border-radius: 100%;
+      background: white;
+      display: grid;
+      place-content: center;
+      text-align: center;
+    }
+    .ring b {
+      font-size: 26px;
+    }
+    .legend {
+      display: grid;
+      gap: 16px;
+      flex: 1;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 7px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #eceef5;
+      padding: 13px 10px;
+      text-align: left;
+    }
+    th {
+      color: #68718a;
+      font-weight: 550;
+      background: #f8f9fc;
+    }
+    tr[data-id] {
+      cursor: pointer;
+    }
+    tr[data-id]:hover {
+      background: #f5f4ff;
+    }
+    .link {
+      border: 0;
+      padding: 0;
+      color: #5243ce;
+      background: transparent;
+    }
+    .space {
+      margin: 16px 0;
+    }
+    .end {
+      margin-top: 16px;
+    }
+    .meter {
+      height: 7px;
+      background: #eceefa;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .meter div {
+      height: 100%;
+      background: #6557e6;
+    }
+    dialog {
+      border: 0;
+      border-radius: 20px;
+      width: min(520px, 94vw);
+      color: inherit;
+      padding: 24px;
+    }
+    dialog::backdrop {
+      background: #0c103a66;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0;
+    }
+    form input,
+    form select {
+      width: 100%;
+    }
+    summary {
+      cursor: pointer;
+      padding: 12px 0;
+      font-weight: 600;
+    }
+    details {
+      border-bottom: 1px solid #eee;
+    }
+    #message {
+      color: #b7284a;
+    }
+    footer {
+      font-size: 12px;
+      color: #697189;
+      margin-top: 20px;
+    }
+    #status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 1200px) {
+      .cols {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ring {
+        width: 112px;
+      }
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 960px) {
+      aside {
+        position: static;
+        width: 100%;
+        padding: 14px;
+      }
+      aside .label,
+      aside a {
+        display: none;
+      }
+      .logo {
+        margin: 0 0 12px;
+      }
+      .logo img {
+        width: 28px;
+      }
+      nav {
+        display: flex;
+        overflow: auto;
+      }
+      nav button {
+        width: auto;
+        white-space: nowrap;
+        padding: 10px;
+      }
+      main {
+        margin: 0;
+        padding: 20px;
+      }
+      .cols {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 620px) {
+      main {
+        padding: 12px;
+      }
+      header,
+      .wrap {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .cards {
+        gap: 8px;
+      }
+      article,
+      section {
+        padding: 13px;
+      }
+      article strong {
+        font-size: 24px;
+      }
+      .tile {
+        display: none;
+      }
+      .ring {
+        width: 104px;
+      }
+      .bar {
+        font-size: 10px;
+      }
+      .legend {
+        font-size: 12px;
+      }
+      .tools {
+        gap: 6px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      article small {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <aside>
+    <div class="logo"><img src="/favicon.ico" alt="" />IntelliRisk</div>
+    <div class="label">Workspace</div>
+    <nav id="nav"></nav>
+    <a href="/docs" target="_blank" rel="noopener">API documentation ↗</a>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1 id="title">Fraud overview</h1>
+        <p class="sub">PaySim · Historical evaluation</p>
+      </div>
+      <div class="tools">
+        <span class="chip" id="status">Connecting…</span
+        ><button id="refresh">↻ Refresh</button
+        ><button class="primary" onclick="go('Score')">
+          + Score transaction
+        </button>
+      </div>
+    </header>
+    <div id="message" role="alert"></div>
+    <div id="content">Loading verified scores…</div>
+    <footer id="foot"></footer>
+  </main>
+  <dialog id="panel">
+    <div class="row">
+      <h2 id="detailtitle"></h2>
+      <button onclick="panel.close()" aria-label="Close">✕</button>
+    </div>
+    <div id="detail"></div>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      content = $("content"),
+      panel = $("panel"),
+      esc = (x) =>
+        String(x ?? "—").replace(
+          /[&<>"']/g,
+          (c) => "&#" + c.charCodeAt(0) + ";",
+        ),
+      num = (x) =>
+        Number(x).toLocaleString("en-US", { maximumFractionDigits: 2 }),
+      pct = (x) => (100 * x).toFixed(1) + "%",
+      fixed = (x) => Number(x).toFixed(6);
+    const icons = [
+      "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+      "M12 3L2 21h20z M12 9v5 M12 17v1",
+      "M3 7h17l-4-4 M21 17H4l4 4",
+      "M3 21V3 M3 21h18 M8 17v-6 M13 17V5 M18 17V9",
+      "M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10",
+      "M12 2v20 M2 12h20",
+    ];
+    const svg = (i) =>
+      '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="' +
+      icons[i] +
+      '"/></svg>';
+    const names = [
+      "Overview",
+      "Alerts",
+      "Transactions",
+      "Statistics",
+      "Model",
+      "Score",
+    ];
+    $("nav").innerHTML = names
+      .map(
+        (n, i) =>
+          "<button onclick=\"go('" + n + "')\">" + svg(i) + n + "</button>",
+      )
+      .join("");
+    let rows = [],
+      model,
+      S,
+      page = "Overview",
+      filter = "All",
+      q = "",
+      offset = 0,
+      searchType = "",
+      epoch = 0;
+    async function api(path, body) {
+      let r = await fetch(
+        path,
+        body
+          ? {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(body),
+            }
+          : {},
+      );
+      if (!r.ok)
+        throw Error(
+          r.status === 404
+            ? "Record not found."
+            : r.status === 422
+              ? "Check the amount and balance. Use at most two decimal places."
+              : "Request failed (" + r.status + "). Check the API terminal.",
+        );
+      return r.json();
+    }
+    function err(e) {
+      $("message").textContent = e.message;
+    }
+    async function load() {
+      try {
+        $("refresh").disabled = true;
+        [rows, model, S] = await Promise.all([
+          api("/monitor"),
+          api("/model"),
+          api("/summary"),
+        ]);
+        $("status").textContent = "● API connected";
+        $("status").className = "chip ok";
+        $("foot").textContent =
+          model.version +
+          " · Historical scores are uncalibrated. Labels are used for evaluation only.";
+        go(page);
+      } catch (e) {
+        $("status").textContent = "Disconnected";
+        err(e);
+      } finally {
+        $("refresh").disabled = false;
+      }
+    }
+    $("refresh").onclick = load;
+    function cards(items) {
+      return (
+        '<div class="cards">' +
+        items
+          .map(
+            ([k, v, n], i) =>
+              '<article><div class="row"><h3 class="sub">' +
+              k +
+              '</h3><span class="tile ' +
+              ["chip", "chip warn", "chip ok", "chip bad"][i] +
+              '">' +
+              svg([2, 1, 3, 4][i]) +
+              "</span></div><strong>" +
+              v +
+              "</strong><small>" +
+              n +
+              "</small></article>",
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function overview() {
+      let total = S.detected + S.missed,
+        ratio = S.detected / S.flagged || 0;
+      content.innerHTML =
+        cards([
+          ["Scored", num(S.scored), "Reserved period"],
+          ["Flagged", S.flagged, pct(S.flagged / S.scored) + " of scores"],
+          ["Detected fraud", S.detected, "Of " + total + " fraud cases"],
+          ["Missed fraud", S.missed, "Below threshold"],
+        ]) +
+        '<div class="cols"><section><div class="row wrap"><h2>Activity by simulation day</h2><select id="series" aria-label="Chart metric"><option>Flagged</option><option>Scored</option><option>Missed</option></select></div><div id="chart" class="chart"></div><small>Day 31 covers a partial sample.</small></section><section><h2>Alert outcomes</h2><small>Historical labels for flagged transactions</small><div class="row" style="margin:36px 0;gap:6%"><div class="ring" style="background:conic-gradient(#594bdc ' +
+        pct(ratio) +
+        ',#f4af56 0)"><div><b>' +
+        pct(ratio) +
+        '</b><small>Precision</small></div></div><div class="legend"><div><i class="dot" style="background:#594bdc"></i>Detected <b>' +
+        S.detected +
+        '</b></div><div><i class="dot" style="background:#f4af56"></i>False alarms <b>' +
+        S.false_alarms +
+        '</b></div></div></div></section></div><section><div class="row"><h2>Highest-scoring alerts</h2><button class="link" onclick="go(\'Alerts\')">All alerts →</button></div><div class="end">' +
+        table(rows.filter((r) => r.flag).slice(0, 5)) +
+        "</div></section>";
+      $("series").onchange = chart;
+      chart();
+    }
+    function chart() {
+      let key = $("series").value,
+        b = Array(7).fill(0);
+      rows.forEach((r) => {
+        let i = Math.ceil(r.step / 24) - 25;
+        if (
+          i >= 0 &&
+          i < 7 &&
+          (key === "Scored" ||
+            (key === "Missed" ? r.actual && !r.flag : r.flag))
+        )
+          b[i]++;
+      });
+      $("chart").innerHTML = b
+        .map(
+          (v, i) =>
+            '<div class="bar">' +
+            v +
+            '<i style="height:' +
+            Math.max(0, (75 * v) / Math.max(1, ...b)) +
+            '%"></i>D' +
+            (25 + i) +
+            "</div>",
+        )
+        .join("");
+    }
+    function outcome(r) {
+      return r.flag
+        ? r.actual
+          ? "Detected fraud"
+          : "False alarm"
+        : r.actual
+          ? "Missed fraud"
+          : "True negative";
+    }
+    function badge(r) {
+      return (
+        '<span class="chip ' +
+        (r.flag ? (r.actual ? "ok" : "warn") : r.actual ? "bad" : "") +
+        '">' +
+        outcome(r) +
+        "</span>"
+      );
+    }
+    function table(list) {
+      return (
+        '<div class="scroll"><table><thead><tr><th>Transaction</th><th>Step</th><th>Type</th><th>Amount</th><th>Model score</th><th>Outcome</th></tr></thead><tbody>' +
+        list
+          .map(
+            (r) =>
+              '<tr data-id="' +
+              r.id +
+              '" onclick="inspectTx(' +
+              r.id +
+              ')"><td><button class="link">#' +
+              r.id +
+              "</button></td><td>" +
+              r.step +
+              "</td><td>" +
+              esc(r.kind) +
+              "</td><td>" +
+              num(r.amount) +
+              "</td><td>" +
+              fixed(r.score) +
+              "</td><td>" +
+              badge(r) +
+              "</td></tr>",
+          )
+          .join("") +
+        "</tbody></table></div>"
+      );
+    }
+    function filtered() {
+      return rows.filter(
+        (r) =>
+          (page !== "Alerts" || r.flag) &&
+          (filter === "All" || filter === outcome(r)) &&
+          (!searchType || r.kind === searchType) &&
+          String(r.id).includes(q),
+      );
+    }
+    function display() {
+      let a = filtered();
+      $("list").innerHTML = a.length
+        ? table(a.slice(offset, offset + 12))
+        : "No matches in this period.";
+      $("range").textContent =
+        (a.length ? offset + 1 : 0) +
+        "–" +
+        Math.min(a.length, offset + 12) +
+        " of " +
+        a.length;
+      $("prev").disabled = !offset;
+      $("next").disabled = offset + 12 >= a.length;
+    }
+    function listPage() {
+      let flags = page === "Alerts";
+      content.innerHTML =
+        '<section><div class="row wrap"><h2>' +
+        (flags ? "Historical flags" : "Scored transactions") +
+        '</h2><button id="export">Export CSV ↓</button></div><div class="tools space"><input id="find" placeholder="Search transaction ID" aria-label="Search transaction ID"><select id="category" aria-label="Type"><option value="">All types</option>' +
+        [...new Set(rows.map((r) => r.kind))]
+          .map((t) => "<option>" + esc(t) + "</option>")
+          .join("") +
+        '</select><select id="outcome" aria-label="Outcome"><option value="All">All outcomes</option><option>Detected fraud</option><option>False alarm</option>' +
+        (flags
+          ? ""
+          : "<option>Missed fraud</option><option>True negative</option>") +
+        '</select></div><div id="list"></div><div class="row end"><small id="range"></small><div><button id="prev">Previous</button> <button id="next">Next</button></div></div></section><section><h2>Look up any sample record</h2><form class="tools end" id="lookup"><select aria-label="Record type" id="mode"><option>Transaction</option><option>Account</option></select><input id="record" type="number" min="1" required placeholder="ID"><button>Open</button></form></section>';
+      for (let id of ["find", "category", "outcome"])
+        $(id).oninput = () => {
+          offset = 0;
+          q = $("find").value.trim().replace("#", "");
+          filter = $("outcome").value;
+          searchType = $("category").value;
+          display();
+        };
+      $("prev").onclick = () => {
+        offset -= 12;
+        display();
+      };
+      $("next").onclick = () => {
+        offset += 12;
+        display();
+      };
+      $("lookup").onsubmit = (e) => {
+        e.preventDefault();
+        ($("mode").value === "Account" ? account : inspectTx)(
+          Number($("record").value),
+        );
+      };
+      $("export").onclick = () => {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(
+            [
+              [
+                "id,step,type,amount,score,outcome",
+                ...filtered().map((r) =>
+                  [r.id, r.step, r.kind, r.amount, r.score, outcome(r)].join(
+                    ",",
+                  ),
+                ),
+              ].join("\n"),
+            ],
+            { type: "text/csv" },
+          ),
+        );
+        a.download = "intellirisk.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+      display();
+    }
+    function factors(obj) {
+      let pairs = Object.entries(obj).sort(
+          (a, b) => Math.abs(b[1]) - Math.abs(a[1]),
+        ),
+        max = Math.max(0.001, ...pairs.map((p) => Math.abs(p[1])));
+      return (
+        '<h2 class="end">Score contributions</h2><small>Positive values raise the model margin. Indicators can contribute even when inactive. Units are log-odds.</small>' +
+        pairs
+          .map(
+            ([k, v]) =>
+              '<div class="row end">' +
+              esc(k.replaceAll("_", " ")) +
+              "<b>" +
+              (v > 0 ? "+" : "") +
+              v.toFixed(3) +
+              '</b></div><div class="meter"><div style="background:' +
+              (v > 0 ? "#6251dc" : "#14997d") +
+              ";width:" +
+              (Math.abs(v) * 100) / max +
+              '%"></div></div>',
+          )
+          .join("")
+      );
+    }
+    let token = 0;
+    async function openRecord(title, url, render) {
+      let t = ++token;
+      $("detailtitle").textContent = title;
+      $("detail").textContent = "Loading…";
+      if (!panel.open) panel.showModal();
+      try {
+        let a = await api(url);
+        if (t === token) $("detail").innerHTML = render(a);
+      } catch (e) {
+        if (t === token) $("detail").textContent = e.message;
+      }
+    }
+    function account(id) {
+      openRecord(
+        "Account #" + id,
+        "/accounts/" + id,
+        (a) =>
+          '<p class="sub">Account activity in the 100,000-row sample</p>' +
+          pairsTable(a),
+      );
+    }
+    function inspectTx(id) {
+      openRecord(
+        "Transaction #" + id,
+        "/transactions/" + id,
+        (r) =>
+          '<p class="space">' +
+          esc(r.type_name) +
+          " · " +
+          num(r.amount) +
+          " · Step " +
+          r.step +
+          '</p><div class="tools"><button onclick="account(' +
+          r.origin_account_id +
+          ')">Sender #' +
+          r.origin_account_id +
+          '</button><button onclick="account(' +
+          r.destination_account_id +
+          ')">Receiver #' +
+          r.destination_account_id +
+          "</button></div>" +
+          (r.score == null
+            ? '<p class="end">Outside the scored period.</p>'
+            : '<div class="row end"><b>Score ' +
+              fixed(r.score) +
+              "</b>" +
+              badge({ flag: r.flagged, actual: r.actual_is_fraud }) +
+              "</div><small>Threshold " +
+              fixed(r.threshold_used) +
+              "</small>" +
+              factors(r.explanation.shap_log_odds) +
+              '<p class="sub end">Full-sample fraud rate for this type: ' +
+              Number(r.explanation.retrospective_type_fraud_pct).toFixed(4) +
+              "%. Historical context only.</p>"),
+      );
+    }
+    function pairsTable(a) {
+      return Object.entries(a)
+        .map(
+          ([k, v]) =>
+            '<div class="row space"><span>' +
+            esc(k.replaceAll("_", " ")) +
+            "</span><b>" +
+            esc(typeof v === "number" ? Number(v.toPrecision(6)) : v) +
+            "</b></div>",
+        )
+        .join("");
+    }
+    function performance() {
+      let t = model.metrics.test;
+      content.innerHTML =
+        cards([
+          ["Precision", pct(t.precision), "Flagged cases"],
+          ["Recall", pct(t.recall), "Known frauds"],
+          ["Average precision", pct(t.ap), "Reserved period"],
+          ["ROC-AUC", Number(t.roc_auc).toFixed(4), "Ranking quality"],
+        ]) +
+        '<div class="cols"><section><h2>Frozen evaluation</h2>' +
+        pairsTable({
+          model: model.model_name,
+          version: model.version,
+          threshold: model.decision_threshold,
+          training_rows: model.metrics.train_rows,
+          validation_rows: model.metrics.validation.alerts + model.metrics.validation.true_negatives + model.metrics.validation.missed,
+          reserved_rows: t.rows,
+        }) +
+        "</section><section><h2>Confusion matrix</h2>" +
+        pairsTable({
+          true_positives: t.found,
+          false_positives: t.false_alerts,
+          false_negatives: t.missed,
+          true_negatives: t.true_negatives,
+        }) +
+        '<p class="sub">The exact-balance rule caught ' +
+        model.metrics.exact_rule_test.found +
+        " of " +
+        t.fraud +
+        " frauds on this simulated period. Results may depend on PaySim conventions.</p></section></div>";
+    }
+    async function stats() {
+      let t = epoch;
+      let data = await api("/statistics");
+      if (t !== epoch) return;
+      let titles = [
+        "Amount distribution",
+        "Alert thresholds",
+        "Fraud rates",
+        "Group comparisons",
+        "Logistic regression",
+        "Account activity and time",
+        "Change-point analysis",
+      ];
+      content.innerHTML =
+        '<section><h2>R analysis</h2><p class="sub">Full sample and module-specific subsets · Open a module to inspect its tables.</p>' +
+        data
+          .map(
+            (d, i) =>
+              "<details><summary>" +
+              esc(titles[i]) +
+              " · " +
+              num(d.sample_size) +
+              " observations</summary><div></div></details>",
+          )
+          .join("") +
+        "</section>";
+      content.querySelectorAll("details").forEach(
+        (el, i) =>
+          (el.ontoggle = async () => {
+            if (!el.open || el.dataset.loaded) return;
+            let box = el.querySelector("div");
+            box.textContent = "Loading…";
+            try {
+              let a = await api(
+                "/statistics/" + encodeURIComponent(data[i].analysis_name),
+              );
+              box.innerHTML = Object.entries(a.result_payload)
+                .map(([k, v]) => {
+                  let keys = Object.keys(v[0] || {});
+                  return (
+                    '<h3 class="space">' +
+                    esc(k.replaceAll("_", " ")) +
+                    '</h3><div class="scroll" style="max-height:340px"><table><thead><tr>' +
+                    keys.map((h) => "<th>" + esc(h) + "</th>").join("") +
+                    "</tr></thead><tbody>" +
+                    v
+                      .map(
+                        (r) =>
+                          "<tr>" +
+                          keys
+                            .map(
+                              (h) =>
+                                "<td>" +
+                                esc(
+                                  typeof r[h] === "number"
+                                    ? Number(r[h].toPrecision(6))
+                                    : r[h],
+                                ) +
+                                "</td>",
+                            )
+                            .join("") +
+                          "</tr>",
+                      )
+                      .join("") +
+                    "</tbody></table></div>"
+                  );
+                })
+                .join("");
+              el.dataset.loaded = 1;
+            } catch (e) {
+              box.textContent = e.message;
+            }
+          }),
+      );
+    }
+    function scorePage() {
+      content.innerHTML =
+        '<div class="cols"><section><h2>Try a transaction</h2><p class="sub">Uses the saved XGBoost model. Inputs and scores are temporary.</p><form id="pay"><label>Transaction type<select id="kind"><option>CASH_OUT</option><option>TRANSFER</option><option>PAYMENT</option><option>DEBIT</option><option>CASH_IN</option></select></label><label>Amount<input type="number" id="amt" min="0" step=".01" required value="2331777.94"></label><label>Sender balance before transaction<input type="number" min="0" step=".01" id="bal" required value="2331777.94"></label><button class="primary">Calculate score →</button></form></section><section id="result" aria-live="polite"><h2>Model response</h2><p class="sub end">Calculate a score to see the decision and the features that influenced it.</p></section></div>';
+      $("pay").onsubmit = async (e) => {
+        e.preventDefault();
+        let dest = $("result"),
+          btn = e.target.querySelector("button");
+        btn.disabled = true;
+        dest.textContent = "Calculating…";
+        try {
+          let a = await api("/predict", {
+            type_name: $("kind").value,
+            amount: $("amt").value,
+            origin_balance_before: $("bal").value,
+          });
+          dest.innerHTML =
+            '<span class="chip ' +
+            (a.flagged ? "warn" : "ok") +
+            '">' +
+            (a.flagged ? "Flagged for review" : "Below threshold") +
+            '</span><h2 class="end">Score ' +
+            fixed(a.score) +
+            "</h2><small>Threshold " +
+            fixed(a.threshold) +
+            "</small>" +
+            factors(a.shap_log_odds);
+        } catch (e) {
+          dest.textContent = e.message;
+        } finally {
+          btn.disabled = false;
+        }
+      };
+    }
+    function go(n) {
+      if (!S) return;
+      epoch++;
+      page = n;
+      offset = 0;
+      filter = "All";
+      q = searchType = "";
+      $("message").textContent = "";
+      $("title").textContent = n === "Overview" ? "Fraud overview" : n;
+      document
+        .querySelectorAll("nav button")
+        .forEach((b, i) => b.classList.toggle("active", names[i] === n));
+      content.innerHTML = "Loading…";
+      try {
+        if (n === "Overview") overview();
+        else if (n === "Score") scorePage();
+        else if (n === "Model") performance();
+        else if (n === "Statistics") stats().catch(err);
+        else listPage();
+      } catch (e) {
+        err(e);
+      }
+      window.scrollTo(0, 0);
+    }
+    load();
+  </script>
+</html>
